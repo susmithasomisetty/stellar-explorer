@@ -1,1 +1,169 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellar Explorer | Discover the Universe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">✦ Stellar Explorer</a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#stars">Stars</a>
+            <a href="#constellations">Constellations</a>
+            <a href="#challenge">Challenge</a>
+            <a href="#quiz">Quiz</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">A JOURNEY THROUGH THE COSMOS</p>
+                <h1>Discover the <span>Universe</span></h1>
+                <p>
+                    Explore the mysteries of stars, discover beautiful
+                    constellations and test your knowledge of astronomy.
+                </p>
+                <a href="#stars" class="primary-button">Start Exploring →</a>
+            </div>
+            <div class="hero-decoration">✦</div>
+        </section>
+
+        <section id="stars" class="section">
+            <p class="eyebrow">THE LIFE OF A STAR</p>
+            <h2>How Are Stars Born?</h2>
+            <p class="section-intro">
+                Stars are born in enormous clouds of gas and dust called
+                nebulae. Over millions of years, gravity brings material
+                together until a star begins to shine.
+            </p>
+
+            <div class="life-cycle">
+                <article class="info-card">
+                    <span class="stage-icon">☁️</span>
+                    <h3>1. Nebula</h3>
+                    <p>A cloud of gas and dust where stars begin to form.</p>
+                </article>
+
+                <article class="info-card">
+                    <span class="stage-icon">🌟</span>
+                    <h3>2. Protostar</h3>
+                    <p>A young forming star that is gathering material.</p>
+                </article>
+
+                <article class="info-card">
+                    <span class="stage-icon">☀️</span>
+                    <h3>3. Main Sequence</h3>
+                    <p>The long stage when a star produces energy through nuclear fusion.</p>
+                </article>
+
+                <article class="info-card">
+                    <span class="stage-icon">🔴</span>
+                    <h3>4. Giant Stage</h3>
+                    <p>A star expands as it uses up the hydrogen in its core.</p>
+                </article>
+
+                <article class="info-card">
+                    <span class="stage-icon">✨</span>
+                    <h3>5. Final Stage</h3>
+                    <p>Depending on its mass, a star may become a white dwarf,
+                    neutron star or black hole.</p>
+                </article>
+            </div>
+
+            <p class="note">
+                Note: The final stages depend on the star's mass.
+                Not every star becomes a black hole.
+            </p>
+        </section>
+
+        <section id="constellations" class="section alternate">
+            <p class="eyebrow">MAPS IN THE NIGHT SKY</p>
+            <h2>Explore Constellations</h2>
+            <p class="section-intro">
+                There are 88 officially recognized constellations.
+                Here are 12 selected examples to begin your journey.
+            </p>
+
+            <div id="constellation-list" class="constellation-grid"></div>
+
+            <p class="note">
+                These 12 are educational examples, not a ranking.
+                The remaining 76 constellations are also part of the
+                officially recognized sky.
+            </p>
+        </section>
+
+        <section id="challenge" class="section">
+            <p class="eyebrow">YOUR TURN TO EXPLORE</p>
+            <h2>Connect the Stars!</h2>
+            <p class="section-intro">
+                Choose a constellation and connect the stars in the pattern
+                you imagine. Then reveal the traditional pattern!
+            </p>
+
+            <div class="challenge-box">
+                <label for="constellation-choice">Choose a constellation</label>
+                <select id="constellation-choice"></select>
+
+                <p id="challenge-description">
+                    Tap the stars in the order you want to connect them.
+                </p>
+
+                <div class="sky">
+                    <svg id="star-canvas" viewBox="0 0 400 280"
+                         role="img" aria-label="Interactive star connecting activity">
+                    </svg>
+                </div>
+
+                <div class="challenge-buttons">
+                    <button id="reset-stars" class="secondary-button">Reset</button>
+                    <button id="reveal-stars" class="primary-button">Reveal Original</button>
+                </div>
+
+                <p id="challenge-result" aria-live="polite">
+                    Connect at least two stars to create your pattern.
+                </p>
+            </div>
+        </section>
+
+        <section id="quiz" class="section alternate">
+            <p class="eyebrow">TEST YOUR KNOWLEDGE</p>
+            <h2>Astronomy Quiz</h2>
+            <p class="section-intro">
+                Let's see how much you've discovered about the universe!
+            </p>
+
+            <div class="quiz-box">
+                <div class="quiz-top">
+                    <span id="question-number">Question 1 of 5</span>
+                    <span id="score-display">Score: 0</span>
+                </div>
+
+                <h3 id="question-text"></h3>
+                <div id="answer-options"></div>
+
+                <p id="quiz-feedback" aria-live="polite"></p>
+                <button id="next-question" class="primary-button" disabled>
+                    Next Question →
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <h3>✦ Stellar Explorer</h3>
+        <p>Keep looking up. The universe has more to discover.</p>
+        <p class="copyright">An educational frontend project.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
