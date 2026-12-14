@@ -1,145 +1,544 @@
-const $ = id => document.getElementById(id);
 
-// name, star points [x,y] on a 100x100 grid, lines between points, brightest star, story
-const data = [
- ["Aries",[[10,35],[55,45],[75,60],[80,72]],"0-1 1-2 2-3","Hamal","The ram with the golden fleece from Greek myth."],
- ["Taurus",[[10,15],[45,50],[55,65],[70,70],[60,52],[25,5]],"0-1 1-2 2-3 2-4 4-5","Aldebaran","The bull, linked to Zeus who took a bull's form."],
- ["Gemini",[[20,10],[25,40],[20,65],[10,90],[45,8],[55,38],[65,62],[75,85]],"0-1 1-2 2-3 4-5 5-6 6-7 0-4","Pollux","The twins Castor and Pollux."],
- ["Cancer",[[50,10],[48,42],[52,55],[20,85],[80,80]],"0-1 1-2 2-3 2-4","Tarf","The crab sent to distract Heracles."],
- ["Leo",[[10,65],[30,45],[30,65],[70,62],[68,45],[78,30],[72,15],[88,12]],"0-1 0-2 1-4 2-3 3-4 4-5 5-6 6-7","Regulus","The Nemean lion defeated by Heracles."],
- ["Virgo",[[10,30],[35,42],[50,45],[65,30],[55,65],[40,85],[80,60],[90,80]],"0-1 1-2 2-3 2-4 4-5 4-6 6-7","Spica","A maiden linked to harvest and justice."],
- ["Libra",[[50,10],[20,40],[80,40],[30,75],[70,85]],"0-1 0-2 1-2 1-3 2-4","Zubeneschamali","The scales of justice."],
- ["Scorpius",[[85,10],[88,28],[78,20],[62,35],[52,50],[45,70],[35,85],[18,85],[10,70]],"0-2 1-2 2-3 3-4 4-5 5-6 6-7 7-8","Antares","The scorpion that fought the hunter Orion."],
- ["Sagittarius",[[20,55],[35,40],[55,35],[72,45],[65,70],[35,72],[50,15]],"0-1 1-2 2-3 3-4 4-5 5-0 5-1 2-6 1-6","Kaus Australis","An archer, often shown as a centaur. Its shape looks like a teapot."],
- ["Capricornus",[[10,25],[35,35],[90,20],[75,55],[55,80],[40,70]],"0-1 1-2 2-3 3-4 4-5 5-0","Deneb Algedi","The sea goat, half goat and half fish."],
- ["Aquarius",[[10,45],[35,30],[55,20],[65,35],[60,55],[75,70],[85,90],[40,70]],"0-1 1-2 2-3 3-4 4-5 5-6 4-7","Sadalsuud","The water bearer pouring from a jar."],
- ["Pisces",[[10,15],[20,10],[25,25],[35,50],[50,85],[65,70],[78,65],[90,55],[92,70]],"0-1 1-2 2-0 2-3 3-4 4-5 5-6 6-7 7-8 8-6","Alpherg","Two fish joined by a cord."]
-].map(([name,pts,lines,star,story]) => ({name,pts,star,story,lines:lines.split(" ").map(l => l.split("-").map(Number))}));
+// ========================================
+// STELLAR EXPLORER - MAIN JAVASCRIPT
+// ========================================
 
-const lineTag = (p,[a,b],cls="") => `<line class="${cls}" x1="${p[a][0]}" y1="${p[a][1]}" x2="${p[b][0]}" y2="${p[b][1]}"/>`;
-const picture = c => `<svg viewBox="-5 -5 110 110" role="img" aria-label="${c.name}">${c.lines.map(l => lineTag(c.pts,l)).join("")}${c.pts.map(([x,y]) => `<circle cx="${x}" cy="${y}" r="2.5"/>`).join("")}</svg>`;
+// ---------- SECTION NAVIGATION ----------
 
-// Twinkling background
-const sky = $("sky"), ctx = sky.getContext("2d");
-const dots = Array.from({length:150}, () => [Math.random(), Math.random(), Math.random()*6]);
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-function twinkle(t) {
-  sky.width = sky.clientWidth; sky.height = sky.clientHeight;
-  dots.forEach(([x,y,p]) => {
-    ctx.fillStyle = `rgba(255,255,255,${.5 + .4*Math.sin(t/700 + p)})`;
-    ctx.fillRect(x*sky.width, y*sky.height, 2, 2);
+const navLinks = document.querySelectorAll(".nav-link");
+const sections = document.querySelectorAll(".page-section");
+
+function showSection(sectionId) {
+  sections.forEach(section => {
+    section.classList.toggle("active-section", section.id === sectionId);
   });
-  if (!still) requestAnimationFrame(twinkle);
-}
-twinkle(0);
 
-// Star formation
-const stages = [
- ["Nebula","A huge, cold cloud of gas (mostly hydrogen) and dust floats in space.","#ff8fab55",1.4],
- ["Collapse","Gravity pulls denser parts of the cloud together. They shrink and heat up.","#ff8fab",1],
- ["Protostar","A hot, glowing core forms and keeps pulling in more material.","#ff9f5a",.8],
- ["Star is born","The core reaches about 10 million °C. Hydrogen fuses into helium and the star shines.","#ffd166",1],
- ["Old age","When hydrogen runs low, a star swells. Small stars end as white dwarfs; massive ones can explode as supernovae.","#ff6b4a",1.3]
-];
-function showStage(i) {
-  const [,text,color,size] = stages[i];
-  $("stageText").textContent = text;
-  Object.assign($("orb").style, {background:color, boxShadow:`0 0 60px ${color}`, transform:`scale(${size})`});
-  [...$("stages").children].forEach((b,j) => b.classList.toggle("on", i===j));
-}
-stages.forEach(([name], i) => {
-  const b = document.createElement("button");
-  b.textContent = `${i+1}. ${name}`;
-  b.onclick = () => showStage(i);
-  $("stages").append(b);
-});
-showStage(0);
+  navLinks.forEach(link => {
+    link.classList.toggle(
+      "active",
+      link.dataset.section === sectionId
+    );
+  });
 
-// Constellation cards
-data.forEach(c => {
-  const b = document.createElement("button");
-  b.className = "card";
-  b.innerHTML = picture(c) + c.name;
-  b.onclick = () => {
-    $("infoPic").innerHTML = picture(c);
-    $("infoName").textContent = c.name;
-    $("infoStar").textContent = "Brightest star: " + c.star;
-    $("infoStory").textContent = c.story;
-    $("info").showModal();
-  };
-  $("grid").append(b);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+navLinks.forEach(link => {
+  link.addEventListener("click", () => {
+    showSection(link.dataset.section);
+  });
 });
 
-// Connect-the-stars game
-let current = -1, mine = [], selected = null, revealed = false;
-function drawBoard() {
-  const c = data[current];
-  $("board").innerHTML =
-    mine.map(l => lineTag(c.pts,l)).join("") +
-    (revealed ? c.lines.map(l => lineTag(c.pts,l,"answer")).join("") : "") +
-    c.pts.map(([x,y],i) => `<circle class="${i===selected?"sel":""}" cx="${x}" cy="${y}" r="2.5"/><circle class="hit" data-i="${i}" cx="${x}" cy="${y}" r="6"/>`).join("");
-}
-function newBoard() {
-  let n;
-  do n = Math.floor(Math.random()*data.length); while (n === current);
-  current = n; mine = []; selected = null; revealed = false;
-  $("result").textContent = "";
-  drawBoard();
-}
-$("board").onclick = e => {
-  const i = e.target.dataset.i;
-  if (i === undefined || revealed) return;
-  const n = Number(i);
-  if (selected === null) selected = n;
-  else {
-    if (selected !== n) mine.push([selected,n]);
-    selected = null;
-  }
-  drawBoard();
-};
-$("undo").onclick = () => { if (!revealed) { mine.pop(); selected = null; drawBoard(); } };
-$("next").onclick = newBoard;
-$("reveal").onclick = () => {
-  revealed = true; selected = null;
-  const c = data[current], key = ([a,b]) => [a,b].sort().join("-");
-  const real = new Set(c.lines.map(key));
-  const hits = new Set(mine.map(key).filter(k => real.has(k))).size;
-  $("result").textContent = `It is ${c.name}! You matched ${hits} of ${real.size} lines. The dashed lines show the real shape.`;
-  drawBoard();
-};
-newBoard();
+document.querySelectorAll("[data-go]").forEach(button => {
+  button.addEventListener("click", () => {
+    showSection(button.dataset.go);
+  });
+});
 
-// Quiz: question, options, index of the correct one
-const quiz = [
- ["What force starts a gas cloud collapsing into a star?",["Magnetism","Gravity","Friction"],1],
- ["What process makes a star shine?",["Burning oxygen","Nuclear fusion","Reflecting sunlight"],1],
- ["How many constellations are officially recognised?",["12","50","88"],2],
- ["Which constellation has the star Antares?",["Scorpius","Leo","Aries"],0],
- ["Are the stars in a constellation always close together?",["Yes","No"],1]
-];
-let q = 0, score = 0;
-function ask() {
-  const box = $("quizBox");
-  if (q === quiz.length) {
-    const msg = score === 5 ? "Stellar!" : score >= 3 ? "Good work!" : "Scroll up and explore again.";
-    box.innerHTML = `<h3>You scored ${score} / ${quiz.length}</h3><p>${msg}</p><button class="btn">Try again</button>`;
-    box.querySelector("button").onclick = () => { q = score = 0; ask(); };
-    return;
+
+// ---------- INTRODUCTION REVEAL ----------
+
+const revealIntro = document.getElementById("revealIntro");
+const introAnswer = document.getElementById("introAnswer");
+
+revealIntro.addEventListener("click", () => {
+  introAnswer.classList.toggle("hidden");
+
+  revealIntro.textContent = introAnswer.classList.contains("hidden")
+    ? "Discover the answer →"
+    : "Hide the answer ↑";
+});
+
+
+// ---------- CONSTELLATION DATA ----------
+
+// These are simplified educational diagrams.
+// They are not exact astronomical sky maps.
+
+const constellations = [
+  {
+    name: "Orion",
+    title: "The Hunter",
+    description: "Orion is one of the best-known constellations. Its familiar shape resembles a hunter, with three bright stars forming Orion's Belt.",
+    fact: "Betelgeuse is a red supergiant, while Rigel is a blue supergiant.",
+    stars: [[90,75],[145,105],[200,110],[255,105],[310,75],[125,165],[200,150],[275,165],[155,220],[245,220]],
+    lines: [[0,1],[1,2],[2,3],[3,4],[1,5],[5,6],[6,7],[7,3],[5,8],[7,9]]
+  },
+  {
+    name: "Ursa Major",
+    title: "The Great Bear",
+    description: "Ursa Major is a large constellation in the northern sky. Its famous Big Dipper pattern is formed by seven bright stars.",
+    fact: "The Big Dipper is an asterism, which means it is a recognizable star pattern within a constellation.",
+    stars: [[80,85],[145,65],[205,85],[265,105],[315,155],[265,205],[205,195]],
+    lines: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]
+  },
+  {
+    name: "Ursa Minor",
+    title: "The Little Bear",
+    description: "Ursa Minor is a northern constellation famous for the Little Dipper pattern. It contains Polaris, the North Star.",
+    fact: "Polaris appears close to the north celestial pole and has long been useful for navigation.",
+    stars: [[100,85],[155,65],[210,85],[260,120],[310,170],[250,205],[190,190]],
+    lines: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]
+  },
+  {
+    name: "Cassiopeia",
+    title: "The Queen",
+    description: "Cassiopeia is known for its distinctive W-shaped pattern. It is visible in the northern sky.",
+    fact: "Depending on its position in the sky, the W shape can also look like an M.",
+    stars: [[65,160],[130,80],[200,170],[270,75],[340,155]],
+    lines: [[0,1],[1,2],[2,3],[3,4]]
+  },
+  {
+    name: "Scorpius",
+    title: "The Scorpion",
+    description: "Scorpius resembles a scorpion with a curved tail. It is especially recognizable by its bright reddish star Antares.",
+    fact: "Antares is a red supergiant and is often called the heart of the Scorpion.",
+    stars: [[75,85],[140,115],[205,95],[265,125],[300,185],[260,225],[195,210],[150,250]],
+    lines: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7]]
+  },
+  {
+    name: "Leo",
+    title: "The Lion",
+    description: "Leo is a zodiac constellation whose stars form a pattern often imagined as a lion. Its distinctive front section resembles a backwards question mark.",
+    fact: "Regulus is the brightest star in Leo.",
+    stars: [[75,90],[130,55],[185,90],[210,155],[175,205],[250,115],[310,130],[350,190]],
+    lines: [[0,1],[1,2],[2,3],[3,4],[2,5],[5,6],[6,7]]
+  },
+  {
+    name: "Taurus",
+    title: "The Bull",
+    description: "Taurus is a constellation that resembles a bull. Its bright star Aldebaran and the Pleiades star cluster are famous features of this region.",
+    fact: "The Pleiades is an open star cluster that can be seen with the naked eye under dark skies.",
+    stars: [[80,150],[145,100],[205,70],[260,110],[310,160],[215,180],[160,225]],
+    lines: [[0,1],[1,2],[2,3],[3,4],[1,5],[5,6]]
+  },
+  {
+    name: "Gemini",
+    title: "The Twins",
+    description: "Gemini represents the twins Castor and Pollux. Two roughly parallel lines of stars form its recognizable pattern.",
+    fact: "Castor and Pollux are the two brightest stars associated with Gemini.",
+    stars: [[100,65],[120,120],[145,175],[170,225],[260,65],[280,120],[300,175],[325,225]],
+    lines: [[0,1],[1,2],[2,3],[4,5],[5,6],[6,7],[1,5],[2,6]]
+  },
+  {
+    name: "Cygnus",
+    title: "The Swan",
+    description: "Cygnus is often imagined as a flying swan. Its stars also form a cross-shaped pattern known as the Northern Cross.",
+    fact: "Deneb, one of the brightest stars in Cygnus, is part of the Summer Triangle asterism.",
+    stars: [[200,40],[200,105],[200,170],[200,235],[95,105],[305,105]],
+    lines: [[0,1],[1,2],[2,3],[4,1],[1,5]]
+  },
+  {
+    name: "Crux",
+    title: "The Southern Cross",
+    description: "Crux is a small but recognizable constellation in the southern sky. Its four main stars form a cross-like pattern.",
+    fact: "Crux is one of the smallest of the 88 officially recognized constellations.",
+    stars: [[200,35],[200,115],[200,195],[105,115],[295,115]],
+    lines: [[0,1],[1,2],[3,1],[1,4]]
+  },
+  {
+    name: "Pegasus",
+    title: "The Winged Horse",
+    description: "Pegasus is a large constellation named after the winged horse in Greek mythology. Its Great Square is a well-known pattern.",
+    fact: "The Great Square of Pegasus is a useful guide for finding other parts of the night sky.",
+    stars: [[90,75],[280,75],[280,230],[90,230],[185,40],[350,135]],
+    lines: [[0,1],[1,2],[2,3],[3,0],[1,4],[2,5]]
+  },
+  {
+    name: "Andromeda",
+    title: "The Princess",
+    description: "Andromeda is a northern constellation named after a princess in Greek mythology. It is also the region of the sky where the Andromeda Galaxy is found.",
+    fact: "The Andromeda Galaxy is a large galaxy beyond our Milky Way and can be seen with the naked eye under dark skies.",
+    stars: [[65,190],[135,150],[205,110],[275,75],[340,45],[215,190],[290,220]],
+    lines: [[0,1],[1,2],[2,3],[3,4],[2,5],[5,6]]
   }
-  const [text,options,answer] = quiz[q];
-  box.innerHTML = `<p>Question ${q+1} of ${quiz.length}</p><h3>${text}</h3>`;
-  options.forEach((o,i) => {
-    const b = document.createElement("button");
-    b.className = "option";
-    b.textContent = o;
-    b.onclick = () => {
-      const all = box.querySelectorAll(".option");
-      all.forEach(x => x.disabled = true);
-      all[answer].classList.add("right");
-      if (i === answer) score++; else b.classList.add("wrong");
-      setTimeout(() => { q++; ask(); }, 1200);
-    };
-    box.append(b);
+];
+
+
+// ---------- DRAW CONSTELLATION DIAGRAM ----------
+
+function createConstellationSVG(data) {
+  const lines = data.lines.map(([a, b]) => {
+    const first = data.stars[a];
+    const second = data.stars[b];
+
+    return `
+      <line
+        x1="${first[0]}" y1="${first[1]}"
+        x2="${second[0]}" y2="${second[1]}"
+        stroke="#82b9ff"
+        stroke-width="2"
+        opacity="0.75"
+      />
+    `;
+  }).join("");
+
+  const stars = data.stars.map(([x, y], index) => `
+    <circle cx="${x}" cy="${y}" r="${index === 0 ? 5 : 4}"
+      fill="#f6c86a" />
+    <circle cx="${x}" cy="${y}" r="9"
+      fill="#f6c86a" opacity="0.12" />
+  `).join("");
+
+  return `
+    <svg viewBox="0 0 400 280"
+         role="img"
+         aria-label="${data.name} simplified star pattern">
+      ${lines}
+      ${stars}
+    </svg>
+  `;
+}
+
+
+// ---------- CONSTELLATION DISPLAY ----------
+
+const constellationButtons =
+  document.getElementById("constellationButtons");
+
+constellationButtons.innerHTML = constellations.map((item, index) => `
+  <button class="constellation-choice ${index === 0 ? "selected" : ""}"
+          data-index="${index}">
+    ${String(index + 1).padStart(2, "0")}. ${item.name}
+  </button>
+`).join("");
+
+function displayConstellation(index) {
+  const item = constellations[index];
+
+  document.getElementById("constellationName").textContent = item.name;
+  document.getElementById("constellationNumber").textContent =
+    `${String(index + 1).padStart(2, "0")} / 12`;
+
+  document.getElementById("constellationTitle").textContent = item.title;
+  document.getElementById("constellationDescription").textContent =
+    item.description;
+
+  document.getElementById("constellationFact").textContent = item.fact;
+
+  document.getElementById("constellationDiagram").innerHTML =
+    createConstellationSVG(item);
+
+  document.querySelectorAll(".constellation-choice").forEach(button => {
+    button.classList.toggle(
+      "selected",
+      Number(button.dataset.index) === index
+    );
   });
 }
-ask();
+
+constellationButtons.addEventListener("click", event => {
+  const button = event.target.closest(".constellation-choice");
+
+  if (!button) return;
+
+  displayConstellation(Number(button.dataset.index));
+});
+
+displayConstellation(0);
+
+
+// ---------- CREATE YOUR OWN PATTERN ----------
+
+const activityStars = document.getElementById("activityStars");
+const activityLines = document.getElementById("activityLines");
+const activityMessage = document.getElementById("activityMessage");
+
+const starPositions = [
+  [10, 22], [25, 14], [43, 23], [65, 14],
+  [85, 25], [18, 50], [38, 44], [58, 55],
+  [78, 48], [12, 78], [32, 72], [52, 83],
+  [73, 76], [90, 88], [47, 10], [7, 48]
+];
+
+let selectedStars = [];
+let revealed = false;
+
+starPositions.forEach(([x, y], index) => {
+  const star = document.createElement("button");
+
+  star.className = "activity-star";
+  star.textContent = "✦";
+  star.style.left = `${x}%`;
+  star.style.top = `${y}%`;
+  star.setAttribute("aria-label", `Star ${index + 1}`);
+  star.dataset.index = index;
+
+  star.addEventListener("click", () => {
+    if (revealed || selectedStars.includes(index)) return;
+
+    selectedStars.push(index);
+    star.classList.add("selected");
+
+    activityMessage.textContent =
+      `${selectedStars.length} star(s) selected. Keep connecting!`;
+
+    drawActivityLines();
+  });
+
+  activityStars.appendChild(star);
+});
+
+function drawActivityLines() {
+  activityLines.innerHTML = "";
+
+  for (let i = 0; i < selectedStars.length - 1; i++) {
+    const first = starPositions[selectedStars[i]];
+    const second = starPositions[selectedStars[i + 1]];
+
+    const line = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "line"
+    );
+
+    line.setAttribute("x1", first[0] * 6);
+    line.setAttribute("y1", first[1] * 3.6);
+    line.setAttribute("x2", second[0] * 6);
+    line.setAttribute("y2", second[1] * 3.6);
+    line.setAttribute("class", "activity-line");
+
+    activityLines.appendChild(line);
+  }
+}
+
+function resetActivity() {
+  selectedStars = [];
+  revealed = false;
+
+  document.querySelectorAll(".activity-star").forEach(star => {
+    star.classList.remove("selected");
+  });
+
+  activityLines.innerHTML = "";
+  document.getElementById("orionReveal").classList.add("hidden");
+  document.getElementById("revealPattern").disabled = false;
+
+  activityMessage.textContent = "Select your first star to begin!";
+}
+
+document.getElementById("resetPattern").addEventListener("click", resetActivity);
+
+document.getElementById("undoPattern").addEventListener("click", () => {
+  if (revealed || selectedStars.length === 0) return;
+
+  const removed = selectedStars.pop();
+
+  document.querySelector(
+    `.activity-star[data-index="${removed}"]`
+  ).classList.remove("selected");
+
+  drawActivityLines();
+
+  activityMessage.textContent = selectedStars.length
+    ? `${selectedStars.length} star(s) selected.`
+    : "Select your first star to begin!";
+});
+
+document.getElementById("revealPattern").addEventListener("click", () => {
+  revealed = true;
+
+  const revealBox = document.getElementById("orionReveal");
+  revealBox.classList.remove("hidden");
+
+  document.getElementById("orionComparison").innerHTML =
+    createConstellationSVG(constellations[0]);
+
+  activityMessage.textContent =
+    "Your pattern is complete! Now compare it with Orion.";
+
+  document.getElementById("revealPattern").disabled = true;
+});
+
+
+// ---------- STAR QUIZ ----------
+
+const quizQuestions = [
+  {
+    question: "Where are stars usually born?",
+    options: ["Inside nebulae", "Inside oceans", "On planets", "Inside comets"],
+    answer: 0,
+    explanation: "Stars form inside huge clouds of gas and dust called nebulae."
+  },
+  {
+    question: "What makes a star shine?",
+    options: ["Reflected sunlight", "Nuclear fusion", "Moonlight", "Electricity"],
+    answer: 1,
+    explanation: "Nuclear fusion in a star's core releases the energy that makes it shine."
+  },
+  {
+    question: "Which colour generally indicates the hottest stars?",
+    options: ["Red", "Orange", "Blue", "Yellow"],
+    answer: 2,
+    explanation: "Blue stars generally have higher surface temperatures than red stars."
+  },
+  {
+    question: "How many constellations are officially recognized?",
+    options: ["12", "50", "88", "100"],
+    answer: 2,
+    explanation: "The International Astronomical Union recognizes 88 constellations."
+  },
+  {
+    question: "Which constellation contains Orion's Belt?",
+    options: ["Leo", "Orion", "Cygnus", "Pegasus"],
+    answer: 1,
+    explanation: "Orion's Belt is made up of three bright stars in the constellation Orion."
+  },
+  {
+    question: "Which star is known as the North Star?",
+    options: ["Sirius", "Betelgeuse", "Polaris", "Rigel"],
+    answer: 2,
+    explanation: "Polaris is located close to the north celestial pole."
+  },
+  {
+    question: "Which constellation is known for its W-shaped pattern?",
+    options: ["Cassiopeia", "Crux", "Taurus", "Gemini"],
+    answer: 0,
+    explanation: "Cassiopeia is famous for its five-star W-shaped pattern."
+  },
+  {
+    question: "What is the Andromeda Galaxy?",
+    options: [
+      "A planet",
+      "A star",
+      "A galaxy beyond the Milky Way",
+      "A constellation's brightest star"
+    ],
+    answer: 2,
+    explanation: "The Andromeda Galaxy is a large galaxy beyond our own Milky Way."
+  }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+const questionText = document.getElementById("questionText");
+const answerOptions = document.getElementById("answerOptions");
+const quizFeedback = document.getElementById("quizFeedback");
+const nextQuestion = document.getElementById("nextQuestion");
+
+function loadQuestion() {
+  answered = false;
+
+  const question = quizQuestions[currentQuestion];
+
+  document.getElementById("questionCount").textContent =
+    `QUESTION ${currentQuestion + 1} / ${quizQuestions.length}`;
+
+  document.getElementById("scoreLabel").textContent = `SCORE: ${score}`;
+
+  document.getElementById("quizProgress").style.width =
+    `${(currentQuestion / quizQuestions.length) * 100}%`;
+
+  questionText.textContent = question.question;
+  answerOptions.innerHTML = "";
+  quizFeedback.classList.add("hidden");
+  nextQuestion.classList.add("hidden");
+
+  question.options.forEach((option, index) => {
+    const button = document.createElement("button");
+
+    button.className = "quiz-option";
+    button.textContent = option;
+
+    button.addEventListener("click", () => selectAnswer(index));
+
+    answerOptions.appendChild(button);
+  });
+}
+
+function selectAnswer(selectedIndex) {
+  if (answered) return;
+
+  answered = true;
+
+  const question = quizQuestions[currentQuestion];
+  const buttons = answerOptions.querySelectorAll(".quiz-option");
+  const isCorrect = selectedIndex === question.answer;
+
+  buttons.forEach((button, index) => {
+    button.disabled = true;
+
+    if (index === question.answer) {
+      button.classList.add("correct");
+    }
+
+    if (index === selectedIndex && !isCorrect) {
+      button.classList.add("wrong");
+    }
+  });
+
+  if (isCorrect) {
+    score++;
+    quizFeedback.innerHTML = `
+      <strong>✦ A star for you! Correct answer!</strong>
+      ${question.explanation}
+    `;
+  } else {
+    quizFeedback.innerHTML = `
+      <strong>☆ Keep exploring! Not quite this time.</strong>
+      ${question.explanation}
+    `;
+  }
+
+  document.getElementById("scoreLabel").textContent = `SCORE: ${score}`;
+
+  quizFeedback.classList.remove("hidden");
+  nextQuestion.classList.remove("hidden");
+
+  nextQuestion.textContent =
+    currentQuestion === quizQuestions.length - 1
+      ? "See my result ✦"
+      : "Next question →";
+}
+
+function showQuizResult() {
+  document.getElementById("quizCard").classList.add("hidden");
+
+  const result = document.getElementById("quizResult");
+  result.classList.remove("hidden");
+
+  document.getElementById("quizProgress").style.width = "100%";
+
+  document.getElementById("finalScore").textContent =
+    `You scored ${score} out of ${quizQuestions.length}!`;
+
+  let message;
+
+  if (score === quizQuestions.length) {
+    message = "Amazing! You are a true star explorer!";
+  } else if (score >= 5) {
+    message = "Wonderful work! You have discovered quite a lot.";
+  } else if (score >= 3) {
+    message = "Good effort! Keep exploring and learning.";
+  } else {
+    message = "Every great explorer starts somewhere. Try again!";
+  }
+
+  document.getElementById("finalMessage").textContent = message;
+}
+
+nextQuestion.addEventListener("click", () => {
+  currentQuestion++;
+
+  if (currentQuestion < quizQuestions.length) {
+    loadQuestion();
+  } else {
+    showQuizResult();
+  }
+});
+
+function restartQuiz() {
+  currentQuestion = 0;
+  score = 0;
+
+  document.getElementById("quizCard").classList.remove("hidden");
+  document.getElementById("quizResult").classList.add("hidden");
+
+  loadQuestion();
+}
+
+document.getElementById("restartQuiz").addEventListener("click", restartQuiz);
+
+// Start the quiz with its first question.
+loadQuestion();
