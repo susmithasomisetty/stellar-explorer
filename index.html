@@ -1,71 +1,257 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Written in the Stars</title>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stellar Explorer | Discover the Universe</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav>
-    <a href="#birth">Birth of a star</a>
-    <a href="#zodiac">Constellations</a>
-    <a href="#draw">Connect the stars</a>
-    <a href="#quiz">Quiz</a>
-  </nav>
 
-  <header>
-    <canvas id="sky" aria-hidden="true"></canvas>
-    <h1>Written in the Stars</h1>
-    <p>See how a star is born, meet 12 constellations, then draw your own.</p>
-    <a class="btn" href="#birth">Start the journey</a>
-  </header>
+  <div class="background-stars" aria-hidden="true"></div>
 
-  <section id="birth">
-    <h2>How is a star formed?</h2>
-    <div class="stages" id="stages"></div>
-    <div class="stage-view">
-      <div id="orb"></div>
-      <p id="stageText" aria-live="polite"></p>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-icon">✦</span>
+      <div>
+        <h2>STELLAR</h2>
+        <small>EXPLORER</small>
+      </div>
     </div>
-  </section>
 
-  <section id="zodiac">
-    <h2>12 of the 88 constellations</h2>
-    <p>Astronomers officially recognise 88. These 12 are the zodiac ones. Click any to see it.</p>
-    <div class="grid" id="grid"></div>
-  </section>
+    <p class="nav-label">EXPLORE</p>
 
-  <dialog id="info">
-    <div id="infoPic"></div>
-    <h3 id="infoName"></h3>
-    <p id="infoStar"></p>
-    <h4>The story behind it</h4>
-    <p id="infoStory"></p>
-    <h4>How it was made</h4>
-    <p>Ancient sky watchers, including the Babylonians and Greeks, joined bright stars into pictures to remember the sky. The stars only look close from Earth; they are usually very far from each other.</p>
-    <form method="dialog"><button class="btn">Close</button></form>
-  </dialog>
+    <button class="nav-link active" data-section="home">
+      <span>⌂</span> Introduction
+    </button>
+    <button class="nav-link" data-section="constellations">
+      <span>✧</span> Explore Constellations
+    </button>
+    <button class="nav-link" data-section="activity">
+      <span>⋆</span> Create Your Pattern
+    </button>
+    <button class="nav-link" data-section="quiz">
+      <span>✦</span> Star Quiz
+    </button>
 
-  <section id="draw">
-    <h2>Connect the stars your way</h2>
-    <p>Click one star, then another, to join them. When you are done, reveal the real shape.</p>
-    <svg id="board" viewBox="-5 -5 110 110" aria-label="Star drawing board"></svg>
-    <div class="row">
-      <button class="btn" id="reveal">Reveal constellation</button>
-      <button class="btn alt" id="undo">Undo line</button>
-      <button class="btn alt" id="next">New stars</button>
+    <div class="sidebar-footer">
+      <span>✧</span>
+      <p>Look up. Wonder more.</p>
     </div>
-    <p id="result" aria-live="polite"></p>
-  </section>
+  </aside>
 
-  <section id="quiz">
-    <h2>How much did you learn?</h2>
-    <div id="quizBox"></div>
-  </section>
+  <main class="main-content">
 
-  <footer>Star shapes are simplified drawings, not exact sky maps.</footer>
+    <!-- HOME -->
+    <section id="home" class="page-section active-section">
+      <div class="hero">
+        <div class="eyebrow">✦ YOUR JOURNEY THROUGH THE COSMOS</div>
+        <h1>Every star has a<br><span>story to tell.</span></h1>
+        <p class="hero-intro">
+          Have you ever wondered how stars are born?
+          How did they come into existence? And why do they
+          appear the way they do in the night sky?
+        </p>
+
+        <button class="primary-button" id="revealIntro">
+          Discover the answer <span>→</span>
+        </button>
+
+        <div id="introAnswer" class="answer-panel hidden">
+          <h3>The story begins inside a nebula.</h3>
+          <p>
+            Stars are born inside enormous clouds of gas and dust called
+            nebulae. Gravity pulls the material together, forming a
+            protostar. As its core becomes hot and dense enough, nuclear
+            fusion begins, and a star starts shining.
+          </p>
+          <p>
+            Stars shine because fusion releases energy. Their colours
+            reveal their surface temperatures: blue stars are hotter,
+            while red stars are cooler. Over millions or billions of
+            years, stars change as they use up their fuel.
+          </p>
+          <button class="text-button" data-go="constellations">
+            Let's explore the stars <span>→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="fact-strip">
+        <div class="fact-card">
+          <span class="fact-icon">☄</span>
+          <h3>Born in nebulae</h3>
+          <p>Stars begin their lives in clouds of gas and dust.</p>
+        </div>
+        <div class="fact-card">
+          <span class="fact-icon">✦</span>
+          <h3>Made to shine</h3>
+          <p>Nuclear fusion produces the energy stars release.</p>
+        </div>
+        <div class="fact-card">
+          <span class="fact-icon">◉</span>
+          <h3>Different colours</h3>
+          <p>A star's colour gives clues about its temperature.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONSTELLATIONS -->
+    <section id="constellations" class="page-section">
+      <div class="section-heading">
+        <div class="eyebrow">01 / EXPLORE THE NIGHT SKY</div>
+        <h1>Explore <span>Constellations</span></h1>
+        <p>
+          A constellation is a recognized region of the sky.
+          The star patterns we imagine help us identify these regions.
+        </p>
+      </div>
+
+      <div class="constellation-layout">
+        <div class="constellation-list">
+          <h3>Choose a constellation</h3>
+          <div id="constellationButtons"></div>
+        </div>
+
+        <div class="constellation-detail" id="constellationDetail">
+          <div class="diagram-heading">
+            <div>
+              <span class="eyebrow">YOUR SELECTED CONSTELLATION</span>
+              <h2 id="constellationName">Orion</h2>
+            </div>
+            <span class="detail-number" id="constellationNumber">01 / 12</span>
+          </div>
+
+          <div class="diagram-box" id="constellationDiagram"></div>
+
+          <h3 id="constellationTitle">The Hunter</h3>
+          <p id="constellationDescription"></p>
+
+          <div class="star-fact">
+            <span>✦</span>
+            <div>
+              <strong>Did you know?</strong>
+              <p id="constellationFact"></p>
+            </div>
+          </div>
+
+          <p class="diagram-note">
+            Illustrations are simplified patterns for learning and are
+            not exact sky maps.
+          </p>
+        </div>
+      </div>
+
+      <div class="universe-note">
+        <span>✧</span>
+        <div>
+          <h3>There is more to discover!</h3>
+          <p>
+            There are 88 officially recognized constellations.
+            We are exploring 12 of them here to get started.
+            Each has its own shape, history and interesting stars.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREATE YOUR PATTERN -->
+    <section id="activity" class="page-section">
+      <div class="section-heading">
+        <div class="eyebrow">02 / YOUR TURN TO EXPLORE</div>
+        <h1>Create Your <span>Pattern</span></h1>
+        <p>
+          What if you could create your own constellation?
+          Connect the stars and see what your imagination discovers.
+        </p>
+      </div>
+
+      <div class="activity-card">
+        <div class="activity-top">
+          <div>
+            <h2>Build your own constellation</h2>
+            <p>Select stars one by one to connect them.</p>
+          </div>
+          <span class="live-tag">● INTERACTIVE</span>
+        </div>
+
+        <div class="sky-board" id="skyBoard">
+          <svg id="activityLines" viewBox="0 0 600 360"
+               preserveAspectRatio="none"></svg>
+          <div id="activityStars"></div>
+        </div>
+
+        <div class="activity-controls">
+          <p id="activityMessage">Select your first star to begin!</p>
+          <div class="activity-buttons">
+            <button class="secondary-button" id="undoPattern">Undo</button>
+            <button class="secondary-button" id="resetPattern">Reset</button>
+            <button class="primary-button" id="revealPattern">Reveal Orion ✦</button>
+          </div>
+        </div>
+
+        <div id="orionReveal" class="answer-panel hidden">
+          <h3>Meet Orion, the Hunter!</h3>
+          <p>
+            Orion is one of the most recognizable constellations.
+            Its three bright belt stars form a nearly straight line.
+            Compare the traditional pattern with the one you created!
+          </p>
+          <div id="orionComparison"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="page-section">
+      <div class="section-heading">
+        <div class="eyebrow">03 / TEST YOUR KNOWLEDGE</div>
+        <h1>The <span>Star Quiz</span></h1>
+        <p>
+          You have explored the stars. Now let's see how much
+          you have discovered!
+        </p>
+      </div>
+
+      <div class="quiz-card" id="quizCard">
+        <div class="quiz-top">
+          <span id="questionCount">QUESTION 1 / 8</span>
+          <span id="scoreLabel">SCORE: 0</span>
+        </div>
+
+        <div class="progress-track">
+          <div id="quizProgress"></div>
+        </div>
+
+        <div class="question-area">
+          <div class="question-star">✦</div>
+          <h2 id="questionText"></h2>
+          <div id="answerOptions" class="answer-options"></div>
+        </div>
+
+        <div id="quizFeedback" class="quiz-feedback hidden"></div>
+
+        <button id="nextQuestion" class="primary-button next-button hidden">
+          Next question →
+        </button>
+      </div>
+
+      <div id="quizResult" class="quiz-result hidden">
+        <div class="result-star">✦</div>
+        <h2>Your cosmic journey is complete!</h2>
+        <p id="finalScore"></p>
+        <p id="finalMessage"></p>
+        <button class="primary-button" id="restartQuiz">Try again ↻</button>
+      </div>
+    </section>
+
+    <footer>
+      <p>STELLAR EXPLORER <span>✦</span> A LITTLE CLOSER TO THE UNIVERSE</p>
+    </footer>
+
+  </main>
+
   <script src="script.js"></script>
 </body>
 </html>
