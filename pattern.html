@@ -1,65 +1,584 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Create Your Pattern | Stellar Explorer</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="javascript.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Your Pattern | Stellar Explorer</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', Arial, sans-serif;
+    background: linear-gradient(135deg, #100b25, #211342, #100b25);
+    color: #fff;
+    min-height: 100vh;
+    padding: 25px 16px;
+}
+
+.page {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.back {
+    display: inline-block;
+    color: #d9b8ff;
+    text-decoration: none;
+    margin-bottom: 25px;
+}
+
+.back:hover {
+    color: white;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #d9b8ff;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+header p {
+    color: #cfc0e7;
+    line-height: 1.7;
+}
+
+.container {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(210,180,255,0.22);
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+}
+
+label {
+    display: block;
+    color: #e0caff;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+select {
+    width: 100%;
+    padding: 13px;
+    background: #21143d;
+    color: white;
+    border: 1px solid #8e69bd;
+    border-radius: 10px;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.instructions {
+    text-align: center;
+    color: #cfc0e7;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.sky-box {
+    background: radial-gradient(circle at center, #30204e, #100b25);
+    border: 1px solid #74539d;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 230px;
+}
+
+.bg-star {
+    fill: #a997ca;
+    opacity: 0.4;
+}
+
+.star {
+    fill: #fff1b8;
+    stroke: #ffe6a0;
+    stroke-width: 1.5;
+    cursor: pointer;
+    filter: drop-shadow(0 0 5px #ffe5a0);
+}
+
+.star.selected {
+    fill: #d9b8ff;
+    stroke: white;
+    filter: drop-shadow(0 0 8px #c18aff);
+}
+
+.star-number {
+    fill: #e9dcff;
+    font-size: 11px;
+    pointer-events: none;
+}
+
+.user-line {
+    stroke: #a9d8ff;
+    stroke-width: 3;
+    stroke-linecap: round;
+    opacity: 0.95;
+    pointer-events: none;
+}
+
+.original-line {
+    stroke: #d5a5ff;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 5px #b879ff);
+    pointer-events: none;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+button {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #b88be8;
+    color: #190d2e;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #d9b8ff;
+    transform: translateY(-2px);
+}
+
+#message {
+    text-align: center;
+    color: #e0caff;
+    margin-top: 22px;
+    line-height: 1.6;
+    min-height: 28px;
+}
+
+#description {
+    text-align: center;
+    color: #cfc0e7;
+    margin-top: 12px;
+    line-height: 1.7;
+}
+
+.legend {
+    text-align: center;
+    color: #bdaed3;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+footer {
+    text-align: center;
+    color: #a99aba;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 18px 12px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    button {
+        padding: 11px 13px;
+    }
+}
+</style>
 </head>
+
 <body>
-  <header class="site-header">
-    <a class="brand" href="index.html"><span class="brand-star">✦</span> STELLAR EXPLORER</a>
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-    <nav class="main-nav">
-      <a href="index.html">Home</a>
-      <a href="explore.html">Explore Constellations</a>
-      <a class="active" href="pattern.html">Create Your Pattern</a>
-      <a href="quiz.html">Star Quiz</a>
-    </nav>
-  </header>
+<div class="page">
 
-  <main class="page-main">
-    <section class="page-hero">
-      <p class="eyebrow">YOUR IMAGINATION, YOUR SKY</p>
-      <h1>Create Your <span>Pattern</span></h1>
-      <p>What picture can you make from a few stars? Select stars to connect them in your own way. When you're ready, reveal a real constellation!</p>
-    </section>
+<a href="index.html" class="back">← Back to Home</a>
 
-    <section class="section pattern-section">
-      <div class="activity-toolbar">
-        <label for="pattern-choice">Choose a constellation to reveal</label>
-        <select id="pattern-choice">
-          <option value="orion">Orion</option>
-          <option value="cassiopeia">Cassiopeia</option>
-          <option value="ursa-major">Ursa Major</option>
-        </select>
-      </div>
+<header>
+    <h1>✨ Create Your Own Constellation</h1>
+    <p>
+        Have you ever wondered how people connect stars to form patterns?
+        Try creating your own pattern and then reveal the real constellation!
+    </p>
+</header>
 
-      <div class="sky-board" id="sky-board" aria-label="Interactive star field">
-        <svg id="pattern-lines" viewBox="0 0 600 360" preserveAspectRatio="none" aria-hidden="true"></svg>
-        <div id="pattern-stars"></div>
-      </div>
+<main class="container">
 
-      <p id="pattern-message" class="activity-message" aria-live="polite">
-        Select at least two stars to connect them. Your pattern is up to you!
-      </p>
+    <label for="choice">Choose a constellation</label>
 
-      <div class="button-row">
-        <button id="undo-line" class="button button-secondary" type="button">Undo last line</button>
-        <button id="reset-pattern" class="button button-secondary" type="button">Start again</button>
-        <button id="reveal-pattern" class="button" type="button">Reveal constellation ✦</button>
-      </div>
+    <select id="choice">
+        <option value="orion">Orion</option>
+        <option value="ursaMajor">Ursa Major</option>
+        <option value="ursaMinor">Ursa Minor</option>
+        <option value="cassiopeia">Cassiopeia</option>
+        <option value="scorpius">Scorpius</option>
+        <option value="leo">Leo</option>
+        <option value="taurus">Taurus</option>
+        <option value="gemini">Gemini</option>
+        <option value="cygnus">Cygnus</option>
+        <option value="crux">Crux</option>
+        <option value="pegasus">Pegasus</option>
+        <option value="andromeda">Andromeda</option>
+    </select>
 
-      <div id="reveal-result" class="reveal-result" hidden aria-live="polite"></div>
+    <p class="instructions" id="instructions">
+        Click the stars one by one to connect them.
+        Make your own pattern!
+    </p>
 
-      <p class="small-note">Tip: Tap or click one star, then another, to draw a line between them.</p>
-    </section>
-  </main>
+    <div class="sky-box">
+        <svg id="sky" viewBox="0 0 600 400"
+             role="img" aria-label="Interactive constellation star pattern">
+        </svg>
+    </div>
 
-  <footer class="site-footer">
-    <span>✦ STELLAR EXPLORER</span>
-    <span>Make your own connection.</span>
-  </footer>
+    <p class="legend">
+        ✦ Click the glowing stars to connect them.
+        Purple lines show the original pattern.
+    </p>
+
+    <div class="controls">
+        <button id="undo">↩ Undo</button>
+        <button id="reset">⟳ Reset</button>
+        <button id="reveal">✨ Reveal Original</button>
+    </div>
+
+    <p id="message" aria-live="polite">
+        Choose a constellation and start connecting!
+    </p>
+
+    <p id="description"></p>
+
+</main>
+
+<footer>
+    Stellar Explorer | Explore the beauty of the night sky ✨
+</footer>
+
+</div>
+
+<script>
+// Each constellation has its own star positions and connections.
+// These are simplified educational stick-figure diagrams.
+
+const patterns = {
+
+orion: {
+    description: "Orion, the Hunter, is recognized by its three bright belt stars. The surrounding stars represent his shoulders, legs and sword.",
+    stars: [
+        [120,75],[225,125],[270,185],[330,185],
+        [375,125],[480,75],[180,300],[270,265],
+        [330,265],[420,300],[300,225]
+    ],
+    lines: [
+        [0,1],[1,2],[2,3],[3,4],[4,5],
+        [2,3],[2,7],[7,8],[8,3],[7,10]
+    ]
+},
+
+ursaMajor: {
+    description: "Ursa Major contains the famous Big Dipper. Its seven main stars form a bowl and a long handle.",
+    stars: [
+        [100,125],[180,180],[270,185],[360,130],
+        [450,175],[440,275],[320,270]
+    ],
+    lines: [
+        [0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,2]
+    ]
+},
+
+ursaMinor: {
+    description: "Ursa Minor is known for the Little Dipper. Polaris, the North Star, lies near the end of its handle.",
+    stars: [
+        [100,90],[180,145],[260,200],[350,250],
+        [460,285],[390,330],[280,315]
+    ],
+    lines: [
+        [0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]
+    ]
+},
+
+cassiopeia: {
+    description: "Cassiopeia is famous for its five bright stars forming a distinctive W-shaped pattern.",
+    stars: [
+        [70,250],[185,115],[300,245],[415,115],[530,250]
+    ],
+    lines: [
+        [0,1],[1,2],[2,3],[3,4]
+    ]
+},
+
+scorpius: {
+    description: "Scorpius resembles a scorpion. Its stars form a curved body that bends into a recognizable tail.",
+    stars: [
+        [90,100],[170,145],[250,175],[320,215],
+        [390,275],[465,300],[510,250],[475,190],[410,165]
+    ],
+    lines: [
+        [0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8]
+    ]
+},
+
+leo: {
+    description: "Leo represents a lion. Its head forms a backward question-mark shape, while the other stars outline its body.",
+    stars: [
+        [100,180],[145,105],[225,80],[290,145],
+        [255,220],[170,245],[345,220],[425,265],[510,225]
+    ],
+    lines: [
+        [0,1],[1,2],[2,3],[3,4],[4,5],[5,0],
+        [4,6],[6,7],[7,8]
+    ]
+},
+
+taurus: {
+    description: "Taurus represents a bull. Its V-shaped face is associated with the Hyades star cluster, with horns extending outward.",
+    stars: [
+        [100,90],[185,155],[275,220],[365,155],
+        [470,85],[275,220],[350,310],[365,155]
+    ],
+    lines: [
+        [0,1],[1,2],[2,3],[3,4],[2,6],[3,7]
+    ]
+},
+
+gemini: {
+    description: "Gemini represents twins. Castor and Pollux are the two bright stars near the tops of its parallel star patterns.",
+    stars: [
+        [170,75],[155,150],[135,230],[115,320],
+        [405,75],[425,150],[445,230],[465,320],
+        [170,75],[405,75]
+    ],
+    lines: [
+        [0,1],[1,2],[2,3],[4,5],[5,6],[6,7],[0,4]
+    ]
+},
+
+cygnus: {
+    description: "Cygnus is known as the Swan. Its five main stars form the Northern Cross, with a long central body and side wings.",
+    stars: [
+        [300,55],[300,145],[300,235],[300,345],
+        [145,145],[455,145]
+    ],
+    lines: [
+        [0,1],[1,2],[2,3],[1,4],[1,5]
+    ]
+},
+
+crux: {
+    description: "Crux, also called the Southern Cross, is a small constellation with four main stars forming a cross.",
+    stars: [
+        [300,65],[300,170],[300,285],[300,345],
+        [175,210],[425,210]
+    ],
+    lines: [
+        [0,1],[1,2],[2,3],[4,1],[1,5]
+    ]
+},
+
+pegasus: {
+    description: "Pegasus represents a winged horse. The Great Square of Pegasus is its most recognizable feature.",
+    stars: [
+        [130,95],[390,95],[410,320],[145,320],
+        [510,145],[470,65],[85,180],[235,200]
+    ],
+    lines: [
+        [0,1],[1,2],[2,3],[3,0],
+        [1,4],[4,5],[0,6],[6,7]
+    ]
+},
+
+andromeda: {
+    description: "Andromeda is known for the Andromeda Galaxy. Its main constellation stars form a chain extending from the Great Square of Pegasus.",
+    stars: [
+        [100,95],[195,145],[290,195],[390,245],
+        [500,295],[290,195],[350,100],[455,65]
+    ],
+    lines: [
+        [0,1],[1,2],[2,3],[3,4],[2,5],[5,6],[6,7]
+    ]
+}
+
+};
+
+const sky = document.getElementById("sky");
+const choice = document.getElementById("choice");
+const message = document.getElementById("message");
+const description = document.getElementById("description");
+
+let selected = [];
+let revealed = false;
+
+const NS = "http://www.w3.org/2000/svg";
+
+function svgElement(tag, attributes, className) {
+    const element = document.createElementNS(NS, tag);
+
+    Object.entries(attributes).forEach(([key, value]) => {
+        element.setAttribute(key, value);
+    });
+
+    if (className) element.setAttribute("class", className);
+
+    return element;
+}
+
+function currentPattern() {
+    return patterns[choice.value];
+}
+
+function drawBackground() {
+    for (let i = 0; i < 40; i++) {
+        const x = (i * 137 + 29) % 580 + 10;
+        const y = (i * 83 + 17) % 380 + 10;
+
+        sky.appendChild(svgElement("circle", {
+            cx: x, cy: y, r: 1.5
+        }, "bg-star"));
+    }
+}
+
+function drawLines(lines, className) {
+    const data = currentPattern();
+
+    lines.forEach(([first, second]) => {
+        const a = data.stars[first];
+        const b = data.stars[second];
+
+        sky.appendChild(svgElement("line", {
+            x1: a[0],
+            y1: a[1],
+            x2: b[0],
+            y2: b[1]
+        }, className));
+    });
+}
+
+function drawStars() {
+    const data = currentPattern();
+
+    data.stars.forEach((point, index) => {
+        const star = svgElement("circle", {
+            cx: point[0],
+            cy: point[1],
+            r: 7,
+            "data-index": index
+        }, "star");
+
+        if (selected.includes(index)) {
+            star.classList.add("selected");
+        }
+
+        sky.appendChild(star);
+    });
+}
+
+function drawBoard() {
+    selected = [];
+    revealed = false;
+
+    sky.innerHTML = "";
+
+    drawBackground();
+    drawStars();
+
+    message.textContent =
+        "✨ Click the stars one by one to create your own pattern.";
+
+    description.textContent = "";
+    document.getElementById("instructions").textContent =
+        "Connect the stars in any order you like. When you are ready, reveal the original pattern!";
+}
+
+function redrawUserPattern() {
+    sky.innerHTML = "";
+    drawBackground();
+    drawLines(
+        selected.slice(1).map((index, i) => [
+            selected[i], index
+        ]),
+        "user-line"
+    );
+    drawStars();
+}
+
+sky.addEventListener("click", function(event) {
+    if (revealed) return;
+
+    if (!event.target.classList.contains("star")) return;
+
+    const index = Number(event.target.dataset.index);
+
+    if (selected.includes(index)) return;
+
+    selected.push(index);
+    redrawUserPattern();
+
+    message.textContent =
+        "⭐ " + selected.length + " star(s) connected. Keep going!";
+});
+
+document.getElementById("undo").addEventListener("click", function() {
+    if (revealed) {
+        drawBoard();
+        return;
+    }
+
+    if (selected.length > 0) {
+        selected.pop();
+        redrawUserPattern();
+        message.textContent = "Your last star selection was removed.";
+    }
+});
+
+document.getElementById("reset").addEventListener("click", drawBoard);
+
+document.getElementById("reveal").addEventListener("click", function() {
+    const data = currentPattern();
+
+    sky.innerHTML = "";
+    drawBackground();
+    drawLines(data.lines, "original-line");
+    drawStars();
+
+    revealed = true;
+
+    message.textContent =
+        "✨ Here is the original " + choice.options[choice.selectedIndex].text + " pattern!";
+
+    description.textContent = data.description;
+});
+
+choice.addEventListener("change", drawBoard);
+
+drawBoard();
+</script>
+
 </body>
 </html>
