@@ -290,7 +290,7 @@ footer {
         </div>
 
         <div class="message" id="message" aria-live="polite">
-            ✨ Tap the stars to connect them and create your own constellation!
+            ✨ Choose two stars to create one line. Repeat with any pair to make separate lines and branches!
         </div>
 
     </section>
@@ -452,7 +452,8 @@ const selector = document.getElementById("constellation");
 const description = document.getElementById("description");
 const message = document.getElementById("message");
 
-let selectedStars = [];
+let userConnections = [];
+let pendingStar = null;
 let showingOriginal = false;
 
 function makeSVG(tag, attributes) {
@@ -485,7 +486,8 @@ function drawLine(group, points, edge, className) {
 function loadPattern() {
     const pattern = patterns[selector.value];
 
-    selectedStars = [];
+    userConnections = [];
+    pendingStar = null;
     showingOriginal = false;
 
     starsGroup.innerHTML = "";
@@ -519,7 +521,7 @@ function loadPattern() {
     });
 
     message.textContent =
-        "✨ Tap the stars one by one to make your own pattern!";
+        "✨ Choose two stars to create one line. Repeat with any pair to make separate lines and branches!";
 }
 
 function selectStar(index) {
@@ -529,29 +531,39 @@ function selectStar(index) {
         return;
     }
 
-    if (selectedStars.includes(index)) {
-        message.textContent = "⭐ You have already selected that star.";
+    const pattern = patterns[selector.value];
+
+    // First click chooses the starting star for one line.
+    if (pendingStar === null) {
+        pendingStar = index;
+        message.textContent =
+            "⭐ Starting star selected. Now choose the star you want to connect it to.";
         return;
     }
 
-    const pattern = patterns[selector.value];
-
-    if (selectedStars.length > 0) {
-        const previous = selectedStars[selectedStars.length - 1];
-
-        drawLine(
-            userLines,
-            pattern.stars,
-            [previous, index],
-            "user-line"
-        );
+    // Clicking the same star again cancels the unfinished connection.
+    if (pendingStar === index) {
+        pendingStar = null;
+        message.textContent =
+            "✨ Connection cancelled. Choose a star to start a new line.";
+        return;
     }
 
-    selectedStars.push(index);
+    // Every pair of clicks creates one independent line.
+    // A star can be reused in another pair to create branches.
+    userConnections.push([pendingStar, index]);
+
+    drawLine(
+        userLines,
+        pattern.stars,
+        [pendingStar, index],
+        "user-line"
+    );
+
+    pendingStar = null;
 
     message.textContent =
-        "⭐ " + selectedStars.length +
-        " star(s) connected! Continue creating your pattern.";
+        "⭐ Line created! Choose another pair of stars to draw the next line.";
 }
 
 function revealOriginal() {
@@ -598,23 +610,30 @@ function undoLine() {
         return;
     }
 
-    if (selectedStars.length > 0) {
-        selectedStars.pop();
+    // If a first star is waiting for its partner, Undo cancels that selection.
+    if (pendingStar !== null) {
+        pendingStar = null;
+        message.textContent = "↶ Unfinished connection cancelled.";
+        return;
+    }
 
+    // Otherwise remove the most recently completed line.
+    if (userConnections.length > 0) {
+        userConnections.pop();
         userLines.innerHTML = "";
 
         const pattern = patterns[selector.value];
 
-        for (let i = 1; i < selectedStars.length; i++) {
+        userConnections.forEach(edge => {
             drawLine(
                 userLines,
                 pattern.stars,
-                [selectedStars[i - 1], selectedStars[i]],
+                edge,
                 "user-line"
             );
-        }
+        });
 
-        message.textContent = "↶ Last star selection undone.";
+        message.textContent = "↶ Last line undone.";
     } else {
         message.textContent = "There is nothing to undo yet.";
     }
