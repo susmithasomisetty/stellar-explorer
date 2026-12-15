@@ -304,88 +304,127 @@ footer {
 <script>
 const patterns = {
 
+    // Big Dipper (bowl + handle) plus the bear's head and legs
     ursaMajor: {
         name: "Ursa Major",
         description: "The Great Bear. Its famous Big Dipper pattern forms part of this constellation.",
-        stars: [[65,205],[130,165],[190,180],[255,190],[290,245],[385,220],[465,175],[535,125],[455,285],[370,320],[280,350]],
-        lines: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[5,6],[4,8],[8,9],[9,10],[6,7]]
+        // star order: Dubhe, Merak, Phecda, Megrez, Alioth, Mizar, Alkaid, ups, omi, phi, the, kap, iot, lam, mu, chi, psi, nu, xi
+        stars: [[308,52],[311,104],[229,131],[195,98],[134,108],[87,119],[50,174],[423,78],[550,62],[421,127],[451,151],[497,195],[504,186],[382,237],[373,250],[241,189],[299,221],[285,333],[285,348]],
+        lines: [[0,1],[1,2],[2,3],[3,0],[3,4],[4,5],[5,6],[0,7],[7,8],[7,9],[9,10],[10,11],[11,12],[10,13],[13,14],[2,15],[15,16],[16,17],[17,18]]
     },
 
+    // Hunter: shoulders, head, belt of three, sword, feet, shield arc and club arm
     orion: {
         name: "Orion",
         description: "The Hunter. Look for the three stars in Orion's Belt and the bright stars Betelgeuse and Rigel.",
-        stars: [[145,65],[185,110],[225,160],[250,205],[350,205],[395,160],[455,110],[480,65],[250,205],[275,245],[300,265],[325,245],[350,205],[215,335],[390,335]],
-        lines: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[3,8],[8,9],[9,10],[10,11],[11,12],[9,13],[11,14]]
+        // star order: Betelgeuse, Bellatrix, Meissa, Alnitak, Alnilam, Mintaka, Saiph, Rigel, iota, pi2, pi3, pi4, pi5, pi6
+        stars: [[88,89],[283,105],[218,50],[181,232],[210,220],[238,207],[136,350],[352,328],[217,288],[466,66],[512,95],[481,116],[457,165],[446,187]],
+        lines: [[2,0],[2,1],[0,3],[1,5],[3,4],[4,5],[3,6],[5,7],[4,8],[1,10],[9,10],[10,11],[11,12],[12,13]]
     },
 
+    // Little Dipper: handle ends at Polaris, bowl is a four-star quadrilateral
     ursaMinor: {
         name: "Ursa Minor",
         description: "The Little Bear. Polaris, the North Star, is at the end of its handle.",
-        stars: [[290,45],[270,115],[245,185],[265,265],[195,305],[325,315],[375,255]],
+        stars: [[70,85],[135,100],[200,125],[295,170],[285,250],[430,265],[445,185]],
         lines: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]
     },
 
+    // Uneven W
     cassiopeia: {
         name: "Cassiopeia",
         description: "Cassiopeia is famous for its five main stars forming a W-shaped pattern.",
-        stars: [[65,130],[180,270],[300,125],[420,270],[535,130]],
+        stars: [[60,150],[160,255],[285,175],[395,255],[530,145]],
         lines: [[0,1],[1,2],[2,3],[3,4]]
     },
 
+    // Head (claws) at upper right, Antares as the heart, long curved tail ending in the stinger
     scorpius: {
         name: "Scorpius",
         description: "Scorpion. Its curved body and tail are among the easiest zodiac patterns to recognize.",
-        stars: [[100,325],[145,350],[205,350],[245,320],[255,260],[275,210],[315,180],[360,145],[420,115],[490,95],[535,140],[485,180],[425,170],[375,205],[340,245],[300,275]],
-        lines: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[6,11],[6,12],[12,13],[13,14],[14,15]]
+        stars: [
+            [455,70],[425,110],[405,150],
+            [375,185],[345,215],[380,240],
+            [295,280],[250,320],[200,340],
+            [150,335],[110,300],[95,255],[115,215],
+            [135,180],[160,190]
+        ],
+        lines: [[0,1],[1,2],[2,3],[3,4],[4,5],[4,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13],[13,14]]
     },
 
+    // Sickle (backward question mark) + triangle body
     leo: {
         name: "Leo",
         description: "The Lion. Its head resembles a backward question mark, with a triangle forming its body.",
-        stars: [[120,130],[180,75],[245,90],[285,155],[255,220],[195,230],[155,195],[285,155],[390,185],[475,240],[410,310],[305,300],[255,220]],
-        lines: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0],[3,7],[7,8],[8,9],[9,10],[10,11],[11,7]]
+        stars: [[459,308],[463,226],[411,173],[425,112],[522,68],[550,106],[192,162],[191,249],[50,263],[152,332]],
+        lines: [[5,4],[4,3],[3,2],[2,1],[1,0],[2,6],[6,8],[8,7],[7,6],[7,9],[9,0]]
     },
 
+    // V-shaped Hyades with Aldebaran, two long horns, and the Pleiades cluster
     taurus: {
         name: "Taurus",
         description: "The Bull. The V-shaped face is associated with the Hyades star cluster.",
-        stars: [[110,185],[175,220],[240,185],[310,125],[380,85],[300,245],[380,300],[465,265],[510,190],[450,145]],
-        lines: [[0,1],[1,2],[2,3],[3,4],[2,5],[5,6],[6,7],[7,8],[8,9]]
+        stars: [[424,330],[150,50],[88,223],[464,268],[495,306],[512,350],[464,344]],
+        lines: [[5,4],[4,3],[5,6],[6,0],[0,2],[3,1]]
     },
 
+    // Two parallel stick figures with Castor and Pollux as the heads
     gemini: {
         name: "Gemini",
         description: "The Twins. Two roughly parallel lines of stars represent the twin figures.",
-        stars: [[180,65],[170,135],[190,205],[215,275],[245,345],[390,65],[400,135],[380,205],[360,275],[335,345],[215,275],[360,275]],
-        lines: [[0,1],[1,2],[2,3],[3,4],[5,6],[6,7],[7,8],[8,9],[3,10],[8,11]]
+        stars: [[175,50],[136,111],[260,76],[359,157],[435,198],[464,198],[227,207],[285,229],[381,295],[354,350],[139,168]],
+        lines: [[0,1],[0,2],[2,3],[3,4],[4,5],[1,6],[6,7],[7,8],[8,9],[1,10]]
     },
 
+    // Northern Cross
     cygnus: {
         name: "Cygnus",
         description: "The Swan. Its main stars form a cross known as the Northern Cross.",
-        stars: [[300,45],[300,125],[300,200],[300,280],[300,355],[100,200],[200,200],[400,200],[500,200]],
-        lines: [[0,1],[1,2],[2,3],[3,4],[5,6],[6,2],[2,7],[7,8]]
+        stars: [[188,50],[253,137],[342,227],[429,350],[380,53],[171,246]],
+        lines: [[0,1],[1,2],[2,3],[4,1],[1,5]]
     },
 
+    // Kite-shaped Southern Cross
     crux: {
         name: "Crux",
         description: "The Southern Cross. Its four brightest stars create a cross-like shape.",
-        stars: [[300,55],[300,155],[300,245],[300,345],[175,245],[425,245]],
-        lines: [[0,1],[1,2],[2,3],[4,2],[2,5]]
+        stars: [[300,55],[310,340],[420,175],[190,225]],
+        lines: [[0,1],[2,3]]
     },
 
+    // Great Square, neck + head, and two front legs
     pegasus: {
         name: "Pegasus",
         description: "The winged horse. Its most recognizable feature is the Great Square, with extensions forming the legs and neck.",
-        stars: [[150,100],[390,100],[420,290],[130,290],[520,65],[545,130],[500,205],[460,350],[350,355],[265,345],[90,355]],
-        lines: [[0,1],[1,2],[2,3],[3,0],[1,4],[4,5],[5,6],[6,2],[3,10],[2,7],[7,8],[8,9]]
+        // star order: Scheat, Markab, Algenib, Alpheratz, Homam, Biham, Enif, mu, iota, kappa
+        stars: [[284,63],[281,232],[69,232],[84,50],[353,289],[450,350],[531,302],[327,109],[461,99],[530,95]],
+        lines: [[0,1],[1,2],[2,3],[3,0],[1,4],[4,5],[5,6],[0,7],[7,8],[8,9]]
     },
 
+    // Andromeda: main chain with branching extensions
     andromeda: {
         name: "Andromeda",
-        description: "Andromeda is shown as a long chain of stars extending from Alpheratz through Mirach towards Almach.",
-        stars: [[105,95],[220,145],[330,195],[445,245],[535,300],[285,80],[385,115]],
-        lines: [[0,1],[1,2],[2,3],[3,4],[1,5],[2,6]]
+        description: "The Chained Princess. Its main stars form a long chain extending from Alpheratz through Mirach to Almach.",
+        // star order: Alpheratz, Delta, Mirach, Almach, Mu, Nu, Pi, Epsilon
+        stars: [
+            [500,310],
+            [405,260],
+            [305,205],
+            [190,125],
+            [350,105],
+            [385,55],
+            [445,325],
+            [270,285]
+        ],
+        lines: [
+            [0,1],
+            [1,2],
+            [2,3],
+            [2,4],
+            [4,5],
+            [1,6],
+            [1,7]
+        ]
     }
 };
 
