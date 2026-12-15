@@ -1,1 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Your Pattern | Stellar Explorer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="javascript.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-star">✦</span> STELLAR EXPLORER</a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore Constellations</a>
+      <a class="active" href="pattern.html">Create Your Pattern</a>
+      <a href="quiz.html">Star Quiz</a>
+    </nav>
+  </header>
 
+  <main class="page-main">
+    <section class="page-hero">
+      <p class="eyebrow">YOUR IMAGINATION, YOUR SKY</p>
+      <h1>Create Your <span>Pattern</span></h1>
+      <p>What picture can you make from a few stars? Select stars to connect them in your own way. When you're ready, reveal a real constellation!</p>
+    </section>
+
+    <section class="section pattern-section">
+      <div class="activity-toolbar">
+        <label for="pattern-choice">Choose a constellation to reveal</label>
+        <select id="pattern-choice">
+          <option value="orion">Orion</option>
+          <option value="cassiopeia">Cassiopeia</option>
+          <option value="ursa-major">Ursa Major</option>
+        </select>
+      </div>
+
+      <div class="sky-board" id="sky-board" aria-label="Interactive star field">
+        <svg id="pattern-lines" viewBox="0 0 600 360" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div id="pattern-stars"></div>
+      </div>
+
+      <p id="pattern-message" class="activity-message" aria-live="polite">
+        Select at least two stars to connect them. Your pattern is up to you!
+      </p>
+
+      <div class="button-row">
+        <button id="undo-line" class="button button-secondary" type="button">Undo last line</button>
+        <button id="reset-pattern" class="button button-secondary" type="button">Start again</button>
+        <button id="reveal-pattern" class="button" type="button">Reveal constellation ✦</button>
+      </div>
+
+      <div id="reveal-result" class="reveal-result" hidden aria-live="polite"></div>
+
+      <p class="small-note">Tip: Tap or click one star, then another, to draw a line between them.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>✦ STELLAR EXPLORER</span>
+    <span>Make your own connection.</span>
+  </footer>
+</body>
+</html>
